@@ -1,0 +1,791 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Тест по русскому языку как иностранному - Вариант 2</title>
+  <style>
+    :root {
+      --bg: #eaf7ff;
+      --card: #ffffff;
+      --text: #123044;
+      --muted: #5f7a8d;
+      --border: #cfe7f5;
+      --accent: #1d75a3;
+      --green: #047857;
+      --green-bg: #ecfdf5;
+      --red: #b91c1c;
+      --red-bg: #fef2f2;
+      --amber-bg: #fffbeb;
+      --amber: #92400e;
+      --blue-bg: #e1f4ff;
+      --blue: #176c9b;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      background:
+        radial-gradient(circle at top left, #ffffff 0, rgba(255,255,255,0.72) 28%, transparent 52%),
+        linear-gradient(180deg, #e7f7ff 0%, #f5fbff 48%, #eaf7ff 100%);
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    .wrap {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 24px;
+    }
+
+    .card,
+    .question {
+      background: var(--card);
+      border: 1px solid var(--border);
+      box-shadow: 0 14px 40px rgba(17, 24, 39, 0.08);
+    }
+
+    .card {
+      border-radius: 20px;
+      padding: 24px;
+      margin-bottom: 18px;
+    }
+
+    .start-card {
+      text-align: center;
+      max-width: 720px;
+      margin: 8vh auto 0;
+      padding: 42px 34px 36px;
+    }
+
+    .brand-logo {
+      display: block;
+      width: min(280px, 74vw);
+      max-height: 170px;
+      object-fit: contain;
+      margin: 0 auto 32px;
+    }
+
+    h1 {
+      margin: 0 0 8px;
+      font-size: 30px;
+    }
+
+    h2 {
+      margin: 0 0 12px;
+      font-size: 20px;
+    }
+
+    .muted {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    @media (max-width: 720px) {
+      .row,
+      .stats {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    input[type="text"] {
+      width: 100%;
+      padding: 13px 14px;
+      border: 1px solid #d1d5db;
+      border-radius: 12px;
+      font-size: 16px;
+      outline: none;
+    }
+
+    input[type="text"]:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(17, 24, 39, 0.08);
+    }
+
+    button {
+      border: 0;
+      border-radius: 14px;
+      padding: 13px 18px;
+      font-size: 16px;
+      cursor: pointer;
+      font-weight: 700;
+    }
+
+    button:disabled {
+      cursor: not-allowed;
+      opacity: 0.55;
+    }
+
+    .primary {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .primary:hover {
+      background: #155f86;
+    }
+
+    .secondary {
+      background: #d8edf8;
+      color: #123044;
+    }
+
+    .button-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .button-row button {
+      flex: 1 1 220px;
+    }
+
+    .progress {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: rgba(234, 247, 255, 0.94);
+      backdrop-filter: blur(10px);
+      padding: 10px 0;
+      margin-bottom: 10px;
+    }
+
+    .top-actions {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .progress-inner {
+      height: 10px;
+      background: #e5e7eb;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-bar {
+      height: 100%;
+      width: 0%;
+      background: var(--accent);
+      transition: width 0.2s ease;
+    }
+
+    .question {
+      border-radius: 18px;
+      padding: 18px;
+      margin-bottom: 14px;
+    }
+
+    .question-title {
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .section,
+    .tag {
+      display: inline-block;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .section {
+      margin-bottom: 8px;
+      padding: 4px 9px;
+      background: #eef2ff;
+      color: #3730a3;
+    }
+
+    label.option {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      width: 100%;
+      padding: 11px 12px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      margin: 8px 0;
+      background: #fafafa;
+      cursor: pointer;
+    }
+
+    label.option:hover {
+      background: #eef8ff;
+    }
+
+    .option input {
+      margin-top: 3px;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    .notice {
+      background: var(--amber-bg);
+      color: var(--amber);
+      border: 1px solid #fde68a;
+      border-radius: 14px;
+      padding: 14px;
+      margin-top: 14px;
+    }
+
+    .page-summary {
+      background: var(--blue-bg);
+      border-color: #bfdbfe;
+      color: var(--blue);
+    }
+
+    .final-status {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 14px;
+      align-items: start;
+      border-radius: 18px;
+      padding: 18px;
+      margin: 16px 0 18px;
+      border: 1px solid var(--border);
+    }
+
+    .final-status.pass {
+      background: var(--green-bg);
+      border-color: #86efac;
+    }
+
+    .final-status.fail {
+      background: var(--red-bg);
+      border-color: #fca5a5;
+    }
+
+    .status-icon {
+      display: grid;
+      place-items: center;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      font-size: 26px;
+      font-weight: 700;
+    }
+
+    .final-status.pass .status-icon {
+      color: #fff;
+      background: var(--green);
+    }
+
+    .final-status.fail .status-icon {
+      color: #fff;
+      background: var(--red);
+    }
+
+    .final-status h2 {
+      margin-bottom: 4px;
+      font-size: 22px;
+    }
+
+    .topic-list {
+      margin: 10px 0 0;
+      padding-left: 20px;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 10px;
+    }
+
+    .stat {
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px;
+      background: #fafafa;
+    }
+
+    .stat b {
+      display: block;
+      font-size: 24px;
+      margin-bottom: 2px;
+    }
+
+    .review-item {
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 12px;
+      border: 1px solid var(--border);
+    }
+
+    .review-item.correct {
+      background: var(--green-bg);
+      border-color: #a7f3d0;
+    }
+
+    .review-item.wrong {
+      background: var(--red-bg);
+      border-color: #fecaca;
+    }
+
+    .tag {
+      padding: 3px 8px;
+      margin-bottom: 8px;
+    }
+
+    .tag.correct {
+      color: var(--green);
+      background: #d1fae5;
+    }
+
+    .tag.wrong {
+      color: var(--red);
+      background: #fee2e2;
+    }
+
+    .answer-line {
+      margin: 5px 0;
+    }
+
+    .review-options {
+      display: grid;
+      gap: 8px;
+      margin: 12px 0;
+    }
+
+    .review-option {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.78);
+    }
+
+    .review-option.right-answer,
+    .review-option.selected-correct {
+      border-color: #86efac;
+      background: #dcfce7;
+    }
+
+    .review-option.wrong-answer {
+      border-color: #fca5a5;
+      background: #fee2e2;
+    }
+
+    .option-note {
+      flex: 0 0 auto;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    .review-option.right-answer .option-note,
+    .review-option.selected-correct .option-note {
+      color: var(--green);
+    }
+
+    .review-option.wrong-answer .option-note {
+      color: var(--red);
+    }
+
+    .small {
+      font-size: 13px;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="card start-card" id="startScreen">
+      <img class="brand-logo" src="1092bd614c28b94c44ec593202e66be2.png" alt="Логотип теста" />
+      <div class="row">
+        <input id="studentName" type="text" placeholder="Имя студента" onkeydown="startOnEnter(event)" />
+        <input id="groupName" type="text" placeholder="Группа / поток" onkeydown="startOnEnter(event)" />
+      </div>
+      <div class="button-row">
+        <button class="primary" onclick="startTest()">Начать тест</button>
+      </div>
+    </div>
+
+    <div id="testScreen" class="hidden">
+      <div class="progress">
+        <div class="top-actions small muted">
+          <span>Тест по русскому языку как иностранному - Вариант 2</span>
+          <span id="answeredCounter">Отвечено: 0 / 100</span>
+        </div>
+        <div class="progress-inner">
+          <div class="progress-bar" id="progressBar"></div>
+        </div>
+      </div>
+
+      <div id="questionsContainer"></div>
+
+      <div class="card">
+        <button class="primary" id="finishButton" onclick="finishTest()">Завершить тест</button>
+      </div>
+    </div>
+
+    <div class="hidden" id="resultScreen">
+      <div class="card">
+        <h1>Итоговый результат</h1>
+        <div id="finalStatus"></div>
+        <div class="stats">
+          <div class="stat"><b id="scoreStat">0</b><span>баллов</span></div>
+          <div class="stat"><b id="percentStat">0%</b><span>процент</span></div>
+          <div class="stat"><b id="gradeStat">-</b><span>оценка</span></div>
+          <div class="stat"><b id="wrongStat">0</b><span>ошибок</span></div>
+          <div class="stat"><b id="statusStat">-</b><span>статус</span></div>
+        </div>
+        <div class="button-row">
+          <button class="secondary" onclick="copyReport()">Скопировать отчёт</button>
+          <button class="secondary" onclick="downloadPdf()">Скачать PDF</button>
+          <button class="primary" onclick="location.reload()">Пройти заново</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Полный разбор ответов</h2>
+        <p class="muted">Здесь собраны ответы по всему тесту.</p>
+        <div id="reviewContainer"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+  <script src="questions.js"></script>
+  <script>
+    const answers = {};
+    let lastResult = null;
+
+    function letter(index) {
+      return ['А', 'Б', 'В', 'Г', 'Д'][index] || String(index + 1);
+    }
+
+    function escapeHtml(value) {
+      return String(value ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+
+    function showOnly(screenId) {
+      ['startScreen', 'testScreen', 'resultScreen'].forEach(id => {
+        document.getElementById(id).classList.toggle('hidden', id !== screenId);
+      });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function startOnEnter(event) {
+      if (event.key !== 'Enter') return;
+      event.preventDefault();
+      startTest();
+    }
+
+    function startTest() {
+      const name = document.getElementById('studentName').value.trim();
+      if (!name) {
+        alert('Введите имя студента.');
+        return;
+      }
+      renderQuestions();
+      showOnly('testScreen');
+    }
+
+    function renderQuestions() {
+      const container = document.getElementById('questionsContainer');
+      container.innerHTML = '';
+
+      QUESTIONS.forEach(question => {
+        const block = document.createElement('div');
+        block.className = 'question';
+        const section = question.section ? `<div class="section">${escapeHtml(question.section)}</div>` : '';
+        const optionsHtml = question.options.map((option, index) => {
+          const checked = answers[question.id] === index ? 'checked' : '';
+          return `
+            <label class="option">
+              <input type="radio" name="q${question.id}" value="${index}" ${checked} onchange="saveAnswer(${question.id}, ${index})" />
+              <span><b>${letter(index)}.</b> ${escapeHtml(option)}</span>
+            </label>
+          `;
+        }).join('');
+
+        block.innerHTML = `
+          ${section}
+          <div class="question-title">${question.id}. ${escapeHtml(question.text)}</div>
+          ${optionsHtml}
+        `;
+        container.appendChild(block);
+      });
+
+      updateProgress();
+    }
+
+    function saveAnswer(questionId, selectedIndex) {
+      answers[questionId] = selectedIndex;
+      updateProgress();
+    }
+
+    function updateProgress() {
+      const answeredTotal = QUESTIONS.filter(question => answers[question.id] !== undefined).length;
+      const percent = Math.round((answeredTotal / QUESTIONS.length) * 100);
+      document.getElementById('answeredCounter').textContent = `Отвечено: ${answeredTotal} / ${QUESTIONS.length}`;
+      document.getElementById('progressBar').style.width = `${percent}%`;
+    }
+
+    function buildDetails(questions) {
+      return questions.map(question => {
+        const selected = answers[question.id];
+        const isCorrect = selected === question.correct;
+        return {
+          id: question.id,
+          question: question.text,
+          selectedIndex: selected ?? null,
+          selectedText: selected === undefined ? 'Нет ответа' : question.options[selected],
+          correctIndex: question.correct,
+          correctText: question.options[question.correct],
+          options: question.options,
+          isCorrect
+        };
+      });
+    }
+
+    function renderReviewItems(container, details) {
+      container.innerHTML = '';
+
+      details.forEach(detail => {
+        const item = document.createElement('div');
+        item.className = `review-item ${detail.isCorrect ? 'correct' : 'wrong'}`;
+        const tag = detail.isCorrect
+          ? '<span class="tag correct">Правильно</span>'
+          : '<span class="tag wrong">Ошибка</span>';
+
+        const optionsHtml = detail.options.map((option, index) => {
+          const classes = ['review-option'];
+          const notes = [];
+
+          if (index === detail.correctIndex) {
+            classes.push(detail.isCorrect ? 'selected-correct' : 'right-answer');
+            notes.push('правильный ответ');
+          }
+
+          if (index === detail.selectedIndex && !detail.isCorrect) {
+            classes.push('wrong-answer');
+            notes.push('ваш ответ');
+          } else if (index === detail.selectedIndex && detail.isCorrect) {
+            notes.push('ваш ответ');
+          }
+
+          return `
+            <div class="${classes.join(' ')}">
+              <span><b>${letter(index)}.</b> ${escapeHtml(option)}</span>
+              ${notes.length ? `<span class="option-note">${notes.join(' · ')}</span>` : ''}
+            </div>
+          `;
+        }).join('');
+
+        item.innerHTML = `
+          ${tag}
+          <div><b>${detail.id}. ${escapeHtml(detail.question)}</b></div>
+          <div class="answer-line">Ответ студента: <b>${detail.selectedIndex === null ? 'нет ответа' : letter(detail.selectedIndex) + '. ' + escapeHtml(detail.selectedText)}</b></div>
+          <div class="answer-line">Правильный ответ: <b>${letter(detail.correctIndex)}. ${escapeHtml(detail.correctText)}</b></div>
+          <div class="review-options">${optionsHtml}</div>
+        `;
+        container.appendChild(item);
+      });
+    }
+
+    function calculateGrade(percent) {
+      if (percent >= 85) return '5';
+      if (percent >= 70) return '4';
+      if (percent >= 50) return '3';
+      return '2';
+    }
+
+    function finishTest() {
+      const unanswered = QUESTIONS.filter(question => answers[question.id] === undefined).length;
+      if (unanswered > 0) {
+        const ok = confirm(`Без ответа осталось вопросов: ${unanswered}. Завершить тест?`);
+        if (!ok) return;
+      }
+
+      const allDetails = buildDetails(QUESTIONS);
+      const score = allDetails.filter(detail => detail.isCorrect).length;
+      const percent = Math.round((score / QUESTIONS.length) * 100);
+      const grade = calculateGrade(percent);
+
+      lastResult = {
+        studentName: document.getElementById('studentName').value.trim(),
+        groupName: document.getElementById('groupName').value.trim(),
+        date: new Date().toLocaleString('ru-RU'),
+        score,
+        maxScore: QUESTIONS.length,
+        percent,
+        grade,
+        details: allDetails
+      };
+
+      renderFinalResult(lastResult);
+      showOnly('resultScreen');
+    }
+
+    function renderFinalResult(result) {
+      const wrongCount = result.details.filter(detail => !detail.isCorrect).length;
+      document.getElementById('scoreStat').textContent = `${result.score} / ${result.maxScore}`;
+      document.getElementById('percentStat').textContent = `${result.percent}%`;
+      document.getElementById('gradeStat').textContent = result.grade;
+      document.getElementById('wrongStat').textContent = wrongCount;
+      document.getElementById('statusStat').textContent = result.percent >= 66 ? 'сдан' : 'не сдан';
+      renderFinalStatus(result);
+      renderReviewItems(document.getElementById('reviewContainer'), result.details);
+    }
+
+    function renderFinalStatus(result) {
+      const container = document.getElementById('finalStatus');
+      const isPassed = result.percent >= 66;
+
+      if (isPassed) {
+        container.innerHTML = `
+          <div class="final-status pass">
+            <div class="status-icon">✓</div>
+            <div>
+              <h2>Тест сдан. Ты умничка!</h2>
+              <p class="muted">Результат ${result.percent}%: можно переходить дальше и точечно разобрать оставшиеся ошибки.</p>
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = `
+        <div class="final-status fail">
+          <div class="status-icon">!</div>
+          <div>
+            <h2>Тест не сдан</h2>
+            <p class="muted">Результат ниже 66%. Повторите материал и попробуйте пройти тест ещё раз.</p>
+          </div>
+        </div>
+      `;
+    }
+
+    function makeReportText() {
+      if (!lastResult) return '';
+      const lines = [];
+      lines.push(TEST_TITLE);
+      lines.push(`Дата: ${lastResult.date}`);
+      lines.push(`Студент: ${lastResult.studentName}`);
+      lines.push(`Группа: ${lastResult.groupName || '-'}`);
+      lines.push(`Результат: ${lastResult.score} / ${lastResult.maxScore} (${lastResult.percent}%), оценка ${lastResult.grade}`);
+      lines.push(lastResult.percent >= 66 ? 'Статус: тест сдан.' : 'Статус: тест не сдан.');
+      lines.push('');
+      lines.push('Ошибки:');
+
+      const wrong = lastResult.details.filter(detail => !detail.isCorrect);
+      if (wrong.length === 0) {
+        lines.push('Ошибок нет.');
+      } else {
+        wrong.forEach(detail => {
+          lines.push(`${detail.id}. ${detail.question}`);
+          lines.push(`Ответ студента: ${detail.selectedIndex === null ? 'нет ответа' : letter(detail.selectedIndex) + '. ' + detail.selectedText}`);
+          lines.push(`Правильно: ${letter(detail.correctIndex)}. ${detail.correctText}`);
+          lines.push('');
+        });
+      }
+
+      return lines.join('\n');
+    }
+
+    async function copyReport() {
+      const text = makeReportText();
+      try {
+        await navigator.clipboard.writeText(text);
+        alert('Отчёт скопирован.');
+      } catch (error) {
+        const area = document.createElement('textarea');
+        area.value = text;
+        document.body.appendChild(area);
+        area.select();
+        document.execCommand('copy');
+        document.body.removeChild(area);
+        alert('Отчёт скопирован.');
+      }
+    }
+
+    function buildPdfReportElement() {
+      const wrapper = document.createElement('div');
+      wrapper.style.width = '760px';
+      wrapper.style.padding = '28px';
+      wrapper.style.fontFamily = 'Arial, Helvetica, sans-serif';
+      wrapper.style.color = '#111827';
+      wrapper.style.background = '#ffffff';
+
+      const isPassed = lastResult.percent >= 66;
+      const wrong = lastResult.details.filter(detail => !detail.isCorrect);
+
+      const mistakesHtml = wrong.length
+        ? wrong.map(detail => `
+          <div style="border-top:1px solid #e5e7eb;padding-top:12px;margin-top:12px;">
+            <div style="font-weight:700;">${detail.id}. ${escapeHtml(detail.question)}</div>
+            <div>Ответ студента: <b>${detail.selectedIndex === null ? 'нет ответа' : `${letter(detail.selectedIndex)}. ${escapeHtml(detail.selectedText)}`}</b></div>
+            <div>Правильный ответ: <b>${letter(detail.correctIndex)}. ${escapeHtml(detail.correctText)}</b></div>
+          </div>
+        `).join('')
+        : '<p>Ошибок нет.</p>';
+
+      wrapper.innerHTML = `
+        <h1 style="font-size:24px;margin:0 0 6px;">${escapeHtml(TEST_TITLE)}</h1>
+        <p style="margin:0 0 18px;color:#6b7280;">${escapeHtml(lastResult.date)}</p>
+        <p><b>Студент:</b> ${escapeHtml(lastResult.studentName)}</p>
+        <p><b>Группа:</b> ${escapeHtml(lastResult.groupName || '-')}</p>
+        <div style="border:1px solid ${isPassed ? '#86efac' : '#fca5a5'};background:${isPassed ? '#ecfdf5' : '#fef2f2'};border-radius:12px;padding:14px;margin:18px 0;">
+          <h2 style="font-size:20px;margin:0 0 6px;">${isPassed ? '✓ Тест сдан. Ты умничка!' : '! Тест не сдан'}</h2>
+          <div>Результат: <b>${lastResult.score} / ${lastResult.maxScore}</b> (${lastResult.percent}%), оценка ${lastResult.grade}</div>
+        </div>
+        <h2 style="font-size:18px;margin:22px 0 8px;">Ошибки</h2>
+        ${mistakesHtml}
+      `;
+
+      return wrapper;
+    }
+
+    async function downloadPdf() {
+      if (!lastResult) return;
+
+      if (typeof html2pdf === 'undefined') {
+        alert('Не удалось загрузить генератор PDF. Проверьте интернет-соединение и попробуйте ещё раз.');
+        return;
+      }
+
+      const element = buildPdfReportElement();
+      const safeName = (lastResult.studentName || 'student')
+        .replace(/[\\/:*?"<>|]+/g, '')
+        .replace(/\s+/g, '-')
+        .toLowerCase();
+
+      await html2pdf()
+        .set({
+          margin: 10,
+          filename: `russian-test-${safeName}-${Date.now()}.pdf`,
+          image: { type: 'jpeg', quality: 0.98 },
+          html2canvas: { scale: 2, useCORS: true },
+          jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' },
+          pagebreak: { mode: ['avoid-all', 'css', 'legacy'] }
+        })
+        .from(element)
+        .save();
+    }
+  </script>
+</body>
+</html>
